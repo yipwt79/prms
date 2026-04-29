@@ -3,9 +3,11 @@ import {
   Column,
   PrimaryGeneratedColumn,
   Generated,
+  OneToMany,
 } from "typeorm";
 import { Role } from "@app/common/enums/role.enum";
 import { PassengerLevel } from "@app/common/enums/passengerLevel.enum";
+import { ResourceTracking } from "@app/resource/resource-tracking/resource-tracking.entity";
 
 @Entity()
 export class User {
@@ -39,5 +41,8 @@ export class User {
 
   @Column({ type: 'enum', enum: PassengerLevel, default: [PassengerLevel.Silver] })
   passengerLevel: PassengerLevel;
+
+  @OneToMany(() => ResourceTracking, (resourceTracking) => resourceTracking.user)
+  resourceTrackings: ResourceTracking[];
 
 }

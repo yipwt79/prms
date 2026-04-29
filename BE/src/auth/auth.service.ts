@@ -68,6 +68,7 @@ export class AuthService {
         username: user.username,
         fullName: user.fullName,
         roles: user.roles,
+        passengerLevel: user.passengerLevel,
       };
 
       const tokenPayload = {

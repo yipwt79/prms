@@ -27,6 +27,7 @@ enum Resource {
   BasicHygiene = 'basic_hygiene',
   PrivateCabins = 'private_cabins',
   AdvMedicalBay = 'adv_medical_bay',
+
   LuxuryO2Pods = 'luxury_o2_pods',
   VIPRecDeck = 'vip_rec_deck',
 }
@@ -52,7 +53,7 @@ const PassengerLevelSilver = {
     Resource.BasicHygiene,
   ]
 }
-console.log(PassengerLevelSilver.resources)
+// console.log(PassengerLevelSilver.resources)
 
 const PassengerLevelGold = {
   name: 'Gold',
@@ -77,6 +78,11 @@ const PassengerLevelPlatinum = {
   ]
 }
 
+const PassengerLevels = [
+  PassengerLevelSilver, PassengerLevelGold, PassengerLevelPlatinum
+];
+console.log('PassengerLevels:', PassengerLevels);
+
 const resources = [
   {
     id: 1, 
@@ -98,6 +104,7 @@ const resources = [
   },
 ]
 
+// If using TypeORM
 const passengerLevels = [
   {
     name: 'Silver',
@@ -155,7 +162,7 @@ const passengerLevelsFinal = passengerLevels.map((item) => {
     resources: fnCombine(resources)
   };
 });
-console.log('passengerLevelsFinal:', passengerLevelsFinal);
+// console.log('passengerLevelsFinal:', passengerLevelsFinal);
 
 // console.log(Object.keys(Resource));
 // console.log(Object.values(Resource));
