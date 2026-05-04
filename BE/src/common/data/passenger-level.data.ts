@@ -1,23 +1,24 @@
-import { Resource } from './enums/resource.enum';
-import { PassengerLevel } from './enums/passengerLevel.enum'
+import { Resource } from "../enums/resource.enum";
 
 const PassengerLevelSilver = {
   name: 'Silver',
   description: 'Base tier access',
-  // code: 'PassengerLevelSilver',
-  code: PassengerLevel.Silver,
+  code: 'PassengerLevelSilver',
   resources: [
+    Resource.O2RefillUnits,
+    Resource.MedicalBay,
+    Resource.FitnessCenter,
     Resource.FoodStations,
     Resource.SleepingPods,
-    Resource.BasicHygiene,
+    Resource.BasicHygienePods,
   ]
 }
+// console.log(PassengerLevelSilver.resources)
 
 const PassengerLevelGold = {
   name: 'Gold',
   description: 'Enhanced access',
-  // code: 'PassengerLevelGold',
-  code: PassengerLevel.Gold,
+  code: 'PassengerLevelGold',
   resources: [
     Resource.PrivateCabins,
     Resource.AdvMedicalBay,
@@ -28,8 +29,7 @@ const PassengerLevelGold = {
 const PassengerLevelPlatinum = {
   name: 'Platinum',
   description: 'Full ship access',
-  // code: 'PassengerLevelPlatinum',
-  code: PassengerLevel.Platinum,
+  code: 'PassengerLevelPlatinum',
   resources: [
     Resource.LuxuryO2Pods,
     Resource.VIPRecDeck,
@@ -41,4 +41,3 @@ const PassengerLevelPlatinum = {
 export const PassengerLevels = [
   PassengerLevelSilver, PassengerLevelGold, PassengerLevelPlatinum
 ];
-console.log('PassengerLevels:', PassengerLevels);

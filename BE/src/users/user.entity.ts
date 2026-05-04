@@ -21,7 +21,7 @@ export class User {
   @Column()
   fullName!: string;
 
-  @Column({ nullable: true, unique: true,  })
+  @Column({ nullable: true, unique: true  })
   username!: string;
 
   @Column({ nullable: true, unique: true })

@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Post,
+  Patch,
   Logger,
   Request,
   Body,
@@ -19,6 +20,9 @@ import {
 } from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './create-user.dto';
+import { UpdateUserDto } from './update-user.dto';
+import { GetUsersQueryDto } from './get-users-query.dto';
+import { ParseUsersQueryPipe } from './parse-users-query.pipe';
 import { JwtAuthGuard } from '@app/auth/jwt-auth.guard';
 import { RolesGuard } from '@app/auth/roles.guard';
 import { Roles } from '@app/common/decorators/roles.decorator';
@@ -45,10 +49,23 @@ export class UsersController {
   @ApiBody({ type: CreateUserDto })
   @ApiResponse({ status: 201, description: 'User created successfully' })
   @ApiResponse({ status: 400, description: 'Validation failed' })
+  @Roles(Role.Admin)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Post()
   createUser(@Body() createUserDto: CreateUserDto): any {
     this.logger.log('createUserDto:', createUserDto);
     return this.usersService.createUser(createUserDto);
+  }
+
+  @ApiOperation({ summary: 'Get paginated, sorted, and filtered users' })
+  @ApiResponse({ status: 200, description: 'Returns paginated users' })
+  @ApiResponse({ status: 403, description: 'Forbidden - requires Admin role' })
+  @Roles(Role.Admin)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Get('list')
+  getUsers(@Query(ParseUsersQueryPipe) query: GetUsersQueryDto) {
+    console.log('query:', query);
+    return this.usersService.getUsers(query);
   }
 
   @Get('uuid/:uuid')
@@ -57,65 +74,18 @@ export class UsersController {
     return this.usersService.findOneByUUId(userId);
   }
 
-  // @ApiOperation({ summary: 'Get a user with their roles' })
-  // @ApiQuery({ name: 'userId', description: 'ID of the user', example: 1 })
-  // @ApiResponse({ status: 200, description: 'Returns user with roles' })
-  // @Get('test-relations')
-  // testRelations(@Query() query): any {
-  //   const userId = query.userId;
-  //   return this.usersService.findUserWithRoles(userId);
-  // }
+  @ApiOperation({ summary: 'Update a user by ID' })
+  @ApiBody({ type: UpdateUserDto })
+  @ApiResponse({ status: 200, description: 'User updated successfully' })
+  @ApiResponse({ status: 400, description: 'Validation failed' })
+  @ApiResponse({ status: 403, description: 'Forbidden - requires Admin role' })
+  @ApiResponse({ status: 404, description: 'User not found' })
+  @ApiResponse({ status: 409, description: 'Username or email already taken' })
+  @Roles(Role.Admin)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Patch(':id')
+  updateUser(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+    return this.usersService.updateUser(+id, updateUserDto);
+  }
 
-  // @ApiOperation({ summary: 'Get role permissions for userId=1, roleId=1 (hardcoded demo)' })
-  // @ApiResponse({ status: 200, description: 'Returns role permissions' })
-  // @Get('role-permissions')
-  // findRolePermissions(): any {
-  //   const userId = 1;
-  //   const roleId = 1;
-  //   return this.usersService.findRolePermissions(userId, roleId);
-  // }
-
-  // @ApiOperation({ summary: 'Check CASL authorization for the authenticated user' })
-  // @ApiBearerAuth()
-  // @ApiQuery({ name: 'roleId', description: 'Role ID', example: 1 })
-  // @ApiQuery({ name: 'action', enum: ['manage', 'create', 'read', 'update', 'delete'], example: 'read' })
-  // @ApiQuery({ name: 'subjectType', description: 'Subject type name', example: 'Article' })
-  // @ApiQuery({ name: 'subjectBody', required: false, description: 'JSON string of subject fields', example: '{"authorId":1}' })
-  // @ApiQuery({ name: 'field', required: false, description: 'Subject field to check', example: 'title' })
-  // @ApiQuery({ name: 'inverted', required: false, description: 'Check for a forbidden rule', example: false })
-  // @ApiResponse({ status: 200, description: 'Authorization result' })
-  // @ApiResponse({ status: 401, description: 'Unauthorized' })
-  // @ApiResponse({ status: 403, description: 'Forbidden' })
-  // @UseGuards(JwtAuthGuard)
-  // @Get('check-authorization')
-  // checkAuthorization(@Request() req, @Query() query: CheckAuthorizationDto): any {
-  //   this.logger.debug('req.user:', req.user);
-  //   this.logger.debug('req.params:', req.params);
-  //   console.log('req.query:', req.query);
-
-  //   const userId = req.user.userId;
-
-  //   const roleId = query.roleId;
-  //   const action = query.action;
-
-  //   const subjectType = query.subjectType;
-  //   let subjectBody = {};
-  //   if (query.subjectBody !== undefined) {
-  //     subjectBody = JSON.parse(query.subjectBody);
-  //   }
-
-  //   const field = query.field;
-  //   const inverted = query.inverted;
-  //   this.logger.debug('subjectBody:', subjectBody);
-
-  //   return this.usersService.checkAuthorization(
-  //     userId,
-  //     roleId,
-  //     action,
-  //     subjectBody,
-  //     subjectType,
-  //     field,
-  //     inverted,
-  //   );
-  // }
 }

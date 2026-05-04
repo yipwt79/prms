@@ -2,8 +2,12 @@
 
 export type currentUser = {
   id: string;
-  email: string;
+  accountUuid: string;
   username: string;
-  firstName: string;
-  lastName: string;
+  fullName: string;
+  email: string;
+  password: string;
+  isActive: boolean;
+  roles: string[];
+  passengerLevel: string;
 }

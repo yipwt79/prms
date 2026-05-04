@@ -89,7 +89,7 @@ export class AuthService {
         )}ms`,
       });
 
-      await this.usersService.update(user.id, {
+      await this.usersService.updateUser(user.id, {
         refreshToken: await bcrypt.hash(refreshToken, 10),
       });
 
@@ -138,7 +138,7 @@ export class AuthService {
 
   async signOut(user: any, response: Response) {
     try {
-      await this.usersService.update(user.id, { refreshToken: null });
+      await this.usersService.updateUser(user.id, { refreshToken: null });
       response.clearCookie('Authentication');
       response.clearCookie('Refresh');
       response.status(200).json({ message: 'Successfully signed out' });

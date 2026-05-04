@@ -1,5 +1,6 @@
-import { IsEmail, IsNotEmpty, ValidateIf } from 'class-validator';
+import { IsEmail, IsNotEmpty, ValidateIf, IsOptional, IsEnum } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { PassengerLevel } from '@app/common/enums/passengerLevel.enum';
 
 export class CreateUserDto {
 
@@ -21,4 +22,8 @@ export class CreateUserDto {
   @IsNotEmpty()
   fullName: string;
 
+  @ApiProperty({ example: PassengerLevel.Silver, enum: PassengerLevel, required: false })
+  @IsOptional()
+  @IsEnum(PassengerLevel)
+  passengerLevel?: PassengerLevel;
 }

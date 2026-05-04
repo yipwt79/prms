@@ -37,7 +37,7 @@ function RouteComponent() {
   const onSubmit: SubmitHandler<inferredLoginSchema> = (data) => {
     loginUser(data, {
       onSuccess: (data) => {
-        setCurrentUser(data);
+        setCurrentUser(data.user);
         setIsAuthenticated(true);
         navigate({ to: "/dashboard", replace: true });
       },

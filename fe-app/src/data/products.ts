@@ -269,6 +269,7 @@ export const getProducts = createServerFn({ method: "GET" })
         })
     )
     .handler(async ({ data }: { data: ProductQueryParams }) => {
+        console.log('getProducts data:', data);
         const { page, pageSize, sortBy, sortOrder, filters } = data;
 
         // Apply filters
@@ -276,12 +277,14 @@ export const getProducts = createServerFn({ method: "GET" })
 
         if (filters) {
             if (filters.name) {
+                console.log('filters.name');
                 filteredProducts = filteredProducts.filter((product) =>
                     product.name.toLowerCase().includes(filters.name!.toLowerCase())
                 );
             }
 
             if (filters.category) {
+                console.log('filters.category');
                 filteredProducts = filteredProducts.filter(
                     (product) =>
                         product.category.toLowerCase() === filters.category!.toLowerCase()
@@ -289,6 +292,7 @@ export const getProducts = createServerFn({ method: "GET" })
             }
 
             if (filters.status) {
+                console.log('filters.status');
                 filteredProducts = filteredProducts.filter(
                     (product) => product.status === filters.status
                 );

@@ -1,10 +1,11 @@
-import { HttpException, Injectable, Logger, InternalServerErrorException, ConflictException } from '@nestjs/common';
+import { Injectable, Logger, InternalServerErrorException, ConflictException, NotFoundException } from '@nestjs/common';
 import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
-import { Repository, DataSource, UpdateResult } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { User } from './user.entity';
 import { CreateUserDto } from './create-user.dto';
 import { UpdateUserDto } from './update-user.dto';
+import { GetUsersQueryDto } from './get-users-query.dto';
 import * as bcrypt from "bcrypt";
 
 
@@ -23,12 +24,6 @@ interface CreateUserBody {
   email?: string;
 }
 
-interface UpdateUserBody {
-  email?: string;
-  fullName?: string;
-  password?: string;
-  refreshToken?: string;
-}
 
 @Injectable()
 export class UsersService {
@@ -57,6 +52,40 @@ export class UsersService {
 
   findAll(): Promise<User[]> {
     return this.usersRepository.find();
+  }
+
+  async getUsers(query: GetUsersQueryDto): Promise<{ users: User[]; pagination: { page: number; pageSize: number; totalCount: number; totalPages: number } }> {
+    const { page, pageSize, sortBy = 'id', sortOrder = 'ASC', filters } = query;
+    console.log('filters:', filters);
+
+    const qb = this.usersRepository.createQueryBuilder('user');
+
+    if (filters?.fullName) {
+      qb.andWhere('user.fullName ILIKE :fullName', { fullName: `%${filters.fullName}%` });
+    }
+
+    if (filters?.passengerLevel) {
+      qb.andWhere('user.passengerLevel = :passengerLevel', { passengerLevel: filters.passengerLevel });
+    }
+
+    const allowedSortFields = ['id', 'fullName', 'username', 'email', 'passengerLevel'];
+    const safeSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'id';
+    const safeSortOrder = sortOrder?.toUpperCase() === 'DESC' ? 'DESC' : 'ASC';
+
+    qb.orderBy(`user.${safeSortBy}`, safeSortOrder)
+      .skip((page - 1) * pageSize)
+      .take(pageSize);
+
+    const [users, totalCount] = await qb.getManyAndCount();
+    return {
+      users,
+      pagination: {
+        page,
+        pageSize,
+        totalCount,
+        totalPages: Math.ceil(totalCount / pageSize),
+      },
+    };
   }
 
   findOne(id: number): Promise<User | null> {
@@ -91,8 +120,12 @@ export class UsersService {
 
     if (createUserDto?.username) {
       const userUsernamelResult = await this.findOneByUsername(createUserDto.username);
-      console.log('userUsernamelResult:', userUsernamelResult);
       if (userUsernamelResult) throw new ConflictException('Username already exists');
+    }
+    
+    if (createUserDto?.email) {
+      const userEmailResult = await this.findOneByEmail(createUserDto.email);
+      if (userEmailResult) throw new ConflictException('Email already exists');
     }
 
     const { password, ...rest} = createUserDto;
@@ -108,14 +141,43 @@ export class UsersService {
     return this.usersRepository.save(createUserBody);
   }
 
-  async update(userId: number, updateUserDto: UpdateUserDto): Promise<UpdateResult | null> {
-    const { password, ...rest} = updateUserDto;
-    const updateUserBody: UpdateUserBody = {
-      ...rest,
-    };
-    console.log('updateUserBody', updateUserBody);
-    this.logger.log('updateUserBody:', updateUserBody);
+  async updateUser(userId: number, updateUserDto: UpdateUserDto): Promise<User> {
+    const user = await this.findOne(userId);
+    if (!user) throw new NotFoundException(`User with id ${userId} not found`);
 
-    return this.usersRepository.update(userId, updateUserBody);
+    const { password, username, email, ...rest } = updateUserDto;
+
+    if (username !== undefined) {
+      const conflict = await this.usersRepository
+        .createQueryBuilder('user')
+        .where('user.username = :username AND user.id != :userId', { username, userId })
+        .getOne();
+      if (conflict) throw new ConflictException('Username already taken by another user');
+    }
+
+    if (email !== undefined) {
+      const conflict = await this.usersRepository
+        .createQueryBuilder('user')
+        .where('user.email = :email AND user.id != :userId', { email, userId })
+        .getOne();
+      if (conflict) throw new ConflictException('Email already taken by another user');
+    }
+
+    const updateBody: Partial<User> = { ...rest };
+    if (username !== undefined) updateBody.username = username;
+    if (email !== undefined) updateBody.email = email;
+
+    if (password) {
+      const salt = await bcrypt.genSalt();
+      updateBody.password = await bcrypt.hash(password, salt);
+    }
+
+    try {
+      await this.usersRepository.update(userId, updateBody);
+      return this.findOne(userId);
+    } catch (error) {
+      this.logger.error('Failed to update user', error);
+      throw new InternalServerErrorException('Failed to update user');
+    }
   }
 }

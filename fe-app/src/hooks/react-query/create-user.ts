@@ -1,7 +1,7 @@
 // src/hooks/react-query/create-user.ts
 
 import { useMutation } from "@tanstack/react-query";
-import type { inferredCreateUserSchema } from "../../types/sign-up";
+import { type inferredCreateUserSchema } from '#/types/create-user.ts'
 import apiClient from "../../api/apiClient.ts";
 
 const createUser = async (data: inferredCreateUserSchema) => {
