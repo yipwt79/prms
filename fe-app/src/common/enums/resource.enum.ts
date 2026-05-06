@@ -18,7 +18,7 @@ export enum ResourceType {
   Pax = 'pax'
 }
 
-export enum ResourceTracking {
+export enum ResourceTrackingStatus {
   // For ResourceType.Consumption
   Consumed = 'consumed',
   // For ResourceType.Pax

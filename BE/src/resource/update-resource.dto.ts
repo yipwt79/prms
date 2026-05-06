@@ -3,15 +3,15 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Resource as ResourceEnum, ResourceType } from '@app/common/enums/resource.enum';
 
 export class UpdateResourceDto {
-  @ApiProperty({ example: 'Food Station Alpha' })
+  @ApiProperty({ example: 'Food Station Alpha', required: false })
   @IsOptional()
   @IsString()
-  name: string;
+  name?: string;
 
-  @ApiProperty({ example: 'Primary food distribution station' })
+  @ApiProperty({ example: 'Primary food distribution station', required: false })
   @IsOptional()
   @IsString()
-  description: string;
+  description?: string;
 
   // @ApiProperty({ enum: ResourceEnum, required: false })
   // @IsOptional()

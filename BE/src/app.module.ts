@@ -6,6 +6,7 @@ import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ResourceModule } from './resource/resource.module';
+import { PassengersModule } from './passengers/passengers.module';
 import configuration from './config/configuration';
 
 @Module({
@@ -31,6 +32,7 @@ import configuration from './config/configuration';
       }),
     }),
     ResourceModule,
+    PassengersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -5,6 +5,7 @@ export interface GetResourceFilters {
   name?: string;
   code?: string;
   type?: string;
+  codes?: string[];
 }
 
 export class GetResourceQueryDto {

@@ -1,12 +1,12 @@
 import { IsEnum, IsInt, IsNotEmpty, IsOptional } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { ResourceTracking as ResourceTrackingEnum } from '@app/common/enums/resource.enum';
+import { ResourceTrackingStatus } from '@app/common/enums/resource.enum';
 
 export class CreateResourceTrackingDto {
-  @ApiProperty({ enum: ResourceTrackingEnum, required: false })
+  @ApiProperty({ enum: ResourceTrackingStatus, required: false })
   @IsOptional()
-  @IsEnum(ResourceTrackingEnum)
-  status?: ResourceTrackingEnum;
+  @IsEnum(ResourceTrackingStatus)
+  status?: ResourceTrackingStatus;
 
   @ApiProperty({ example: 1 })
   @IsNotEmpty()

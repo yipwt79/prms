@@ -1,9 +1,11 @@
-import { Controller, Get, Post, Body, Logger, UseGuards } from '@nestjs/common';
+import { Controller, Query, Get, Post, Body, Logger, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody, ApiResponse } from '@nestjs/swagger';
 import { ResourceTrackingService } from './resource-tracking.service';
 import { CreateResourceTrackingDto } from './create-resource-tracking.dto';
 import { ResourceTracking } from './resource-tracking.entity';
 import { JwtAuthGuard } from '@app/auth/jwt-auth.guard';
+import { GetResourceTrackingQueryDto } from './get-resource-tracking-query.dto';
+import { ParseResourceTrackingQueryPipe } from './parse-resource-tracking-query.pipe';
 
 @ApiTags('resource-tracking')
 @Controller('resource-tracking')
@@ -31,5 +33,15 @@ export class ResourceTrackingController {
   @Get()
   findAll(): any {
     return this.resourceTrackingService.findAll();
+  }
+
+  @ApiOperation({ summary: 'Get paginated, sorted, and filtered resource trackings' })
+  @ApiResponse({ status: 200, description: 'Returns paginated resource trackings' })
+  @ApiResponse({ status: 403, description: 'Forbidden - requires Admin role' })
+  @UseGuards(JwtAuthGuard)
+  @Get('list')
+  getUsers(@Query(ParseResourceTrackingQueryPipe) query: GetResourceTrackingQueryDto) {
+    console.log('query:', query);
+    return this.resourceTrackingService.getResourceTracking(query);
   }
 }

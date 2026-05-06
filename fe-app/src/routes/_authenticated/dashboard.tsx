@@ -93,6 +93,14 @@ function DashboardLayout() {
                                     </SidebarMenuItem>
                                     <SidebarMenuItem>
                                         <SidebarMenuButton asChild>
+                                            <Link to='/dashboard/resources'>
+                                                <Package />
+                                                <span>Resources</span>
+                                            </Link>
+                                        </SidebarMenuButton>
+                                    </SidebarMenuItem>
+                                    <SidebarMenuItem>
+                                        <SidebarMenuButton asChild>
                                             <Link to='/dashboard/settings'>
                                                 <Settings />
                                                 <span>Settings</span>

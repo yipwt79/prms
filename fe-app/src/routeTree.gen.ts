@@ -22,6 +22,7 @@ import { Route as TestTestTable1RouteImport } from './routes/test/test-table1'
 import { Route as TestTestTableQueryRouterSearchParamsRouteImport } from './routes/test/test-table-query-router-search-params'
 import { Route as TestTestTablePaginationControlledRouteImport } from './routes/test/test-table-pagination-controlled'
 import { Route as TestTestTablePaginationRouteImport } from './routes/test/test-table-pagination'
+import { Route as TestTestSsWidget1RouteImport } from './routes/test/test-ss-widget1'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as AuthenticatedNoAccessRouteImport } from './routes/_authenticated/no-access'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -34,6 +35,7 @@ import { Route as UnauthenticatedAuthSignupRouteImport } from './routes/_unauthe
 import { Route as UnauthenticatedAuthLoginRouteImport } from './routes/_unauthenticated/auth/login'
 import { Route as UnauthenticatedAuthForgotPasswordRouteImport } from './routes/_unauthenticated/auth/forgot-password'
 import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard/settings'
+import { Route as AuthenticatedDashboardResourcesRouteImport } from './routes/_authenticated/dashboard/resources'
 import { Route as AuthenticatedDashboardProductsRouteImport } from './routes/_authenticated/dashboard/products'
 import { Route as AuthenticatedAdminResourcesRouteImport } from './routes/_authenticated/admin/resources'
 import { Route as AuthenticatedAdminPassengersRouteImport } from './routes/_authenticated/admin/passengers'
@@ -103,6 +105,11 @@ const TestTestTablePaginationRoute = TestTestTablePaginationRouteImport.update({
   path: '/test/test-table-pagination',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestTestSsWidget1Route = TestTestSsWidget1RouteImport.update({
+  id: '/test/test-ss-widget1',
+  path: '/test/test-ss-widget1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/demo/tanstack-query',
   path: '/demo/tanstack-query',
@@ -168,6 +175,12 @@ const AuthenticatedDashboardSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardResourcesRoute =
+  AuthenticatedDashboardResourcesRouteImport.update({
+    id: '/resources',
+    path: '/resources',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardProductsRoute =
   AuthenticatedDashboardProductsRouteImport.update({
     id: '/products',
@@ -196,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/test/test-ss-widget1': typeof TestTestSsWidget1Route
   '/test/test-table-pagination': typeof TestTestTablePaginationRoute
   '/test/test-table-pagination-controlled': typeof TestTestTablePaginationControlledRoute
   '/test/test-table-query-router-search-params': typeof TestTestTableQueryRouterSearchParamsRoute
@@ -206,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/admin/passengers': typeof AuthenticatedAdminPassengersRoute
   '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/dashboard/products': typeof AuthenticatedDashboardProductsRoute
+  '/dashboard/resources': typeof AuthenticatedDashboardResourcesRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/auth/forgot-password': typeof UnauthenticatedAuthForgotPasswordRoute
   '/auth/login': typeof UnauthenticatedAuthLoginRoute
@@ -222,6 +237,7 @@ export interface FileRoutesByTo {
   '/test1': typeof Test1Route
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/test/test-ss-widget1': typeof TestTestSsWidget1Route
   '/test/test-table-pagination': typeof TestTestTablePaginationRoute
   '/test/test-table-pagination-controlled': typeof TestTestTablePaginationControlledRoute
   '/test/test-table-query-router-search-params': typeof TestTestTableQueryRouterSearchParamsRoute
@@ -232,6 +248,7 @@ export interface FileRoutesByTo {
   '/admin/passengers': typeof AuthenticatedAdminPassengersRoute
   '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/dashboard/products': typeof AuthenticatedDashboardProductsRoute
+  '/dashboard/resources': typeof AuthenticatedDashboardResourcesRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/auth/forgot-password': typeof UnauthenticatedAuthForgotPasswordRoute
   '/auth/login': typeof UnauthenticatedAuthLoginRoute
@@ -253,6 +270,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_authenticated/no-access': typeof AuthenticatedNoAccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/test/test-ss-widget1': typeof TestTestSsWidget1Route
   '/test/test-table-pagination': typeof TestTestTablePaginationRoute
   '/test/test-table-pagination-controlled': typeof TestTestTablePaginationControlledRoute
   '/test/test-table-query-router-search-params': typeof TestTestTableQueryRouterSearchParamsRoute
@@ -263,6 +281,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/passengers': typeof AuthenticatedAdminPassengersRoute
   '/_authenticated/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/_authenticated/dashboard/products': typeof AuthenticatedDashboardProductsRoute
+  '/_authenticated/dashboard/resources': typeof AuthenticatedDashboardResourcesRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/_unauthenticated/auth/forgot-password': typeof UnauthenticatedAuthForgotPasswordRoute
   '/_unauthenticated/auth/login': typeof UnauthenticatedAuthLoginRoute
@@ -283,6 +302,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/no-access'
     | '/demo/tanstack-query'
+    | '/test/test-ss-widget1'
     | '/test/test-table-pagination'
     | '/test/test-table-pagination-controlled'
     | '/test/test-table-query-router-search-params'
@@ -293,6 +313,7 @@ export interface FileRouteTypes {
     | '/admin/passengers'
     | '/admin/resources'
     | '/dashboard/products'
+    | '/dashboard/resources'
     | '/dashboard/settings'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -309,6 +330,7 @@ export interface FileRouteTypes {
     | '/test1'
     | '/no-access'
     | '/demo/tanstack-query'
+    | '/test/test-ss-widget1'
     | '/test/test-table-pagination'
     | '/test/test-table-pagination-controlled'
     | '/test/test-table-query-router-search-params'
@@ -319,6 +341,7 @@ export interface FileRouteTypes {
     | '/admin/passengers'
     | '/admin/resources'
     | '/dashboard/products'
+    | '/dashboard/resources'
     | '/dashboard/settings'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -339,6 +362,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/no-access'
     | '/demo/tanstack-query'
+    | '/test/test-ss-widget1'
     | '/test/test-table-pagination'
     | '/test/test-table-pagination-controlled'
     | '/test/test-table-query-router-search-params'
@@ -349,6 +373,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/passengers'
     | '/_authenticated/admin/resources'
     | '/_authenticated/dashboard/products'
+    | '/_authenticated/dashboard/resources'
     | '/_authenticated/dashboard/settings'
     | '/_unauthenticated/auth/forgot-password'
     | '/_unauthenticated/auth/login'
@@ -367,6 +392,7 @@ export interface RootRouteChildren {
   TestTable1Route: typeof TestTable1Route
   Test1Route: typeof Test1Route
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  TestTestSsWidget1Route: typeof TestTestSsWidget1Route
   TestTestTablePaginationRoute: typeof TestTestTablePaginationRoute
   TestTestTablePaginationControlledRoute: typeof TestTestTablePaginationControlledRoute
   TestTestTableQueryRouterSearchParamsRoute: typeof TestTestTableQueryRouterSearchParamsRoute
@@ -471,6 +497,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestTestTablePaginationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/test/test-ss-widget1': {
+      id: '/test/test-ss-widget1'
+      path: '/test/test-ss-widget1'
+      fullPath: '/test/test-ss-widget1'
+      preLoaderRoute: typeof TestTestSsWidget1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/tanstack-query': {
       id: '/demo/tanstack-query'
       path: '/demo/tanstack-query'
@@ -555,6 +588,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardSettingsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/resources': {
+      id: '/_authenticated/dashboard/resources'
+      path: '/resources'
+      fullPath: '/dashboard/resources'
+      preLoaderRoute: typeof AuthenticatedDashboardResourcesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/products': {
       id: '/_authenticated/dashboard/products'
       path: '/products'
@@ -599,6 +639,7 @@ const AuthenticatedAdminRouteRouteWithChildren =
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardProductsRoute: typeof AuthenticatedDashboardProductsRoute
+  AuthenticatedDashboardResourcesRoute: typeof AuthenticatedDashboardResourcesRoute
   AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
 }
@@ -606,6 +647,7 @@ interface AuthenticatedDashboardRouteChildren {
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardProductsRoute: AuthenticatedDashboardProductsRoute,
+    AuthenticatedDashboardResourcesRoute: AuthenticatedDashboardResourcesRoute,
     AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
   }
@@ -654,6 +696,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestTable1Route: TestTable1Route,
   Test1Route: Test1Route,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  TestTestSsWidget1Route: TestTestSsWidget1Route,
   TestTestTablePaginationRoute: TestTestTablePaginationRoute,
   TestTestTablePaginationControlledRoute:
     TestTestTablePaginationControlledRoute,

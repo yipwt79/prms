@@ -6,6 +6,7 @@ import { ResourceTracking } from './resource-tracking/resource-tracking.entity';
 import { ResourceService } from './resource.service';
 import { ResourceTrackingController } from './resource-tracking/resource-tracking.controller';
 import { ResourceTrackingService } from './resource-tracking/resource-tracking.service';
+// import { ResourceRuleStrategyFactory } from './resource-rule.strategy';
 
 @Module({
   imports: [
@@ -15,5 +16,10 @@ import { ResourceTrackingService } from './resource-tracking/resource-tracking.s
     ],
   controllers: [ResourceController, ResourceTrackingController],
   providers: [ResourceService, ResourceTrackingService],
+  exports: [
+    ResourceService, 
+    ResourceTrackingService, 
+    // ResourceRuleStrategyFactory
+  ],
 })
 export class ResourceModule {}

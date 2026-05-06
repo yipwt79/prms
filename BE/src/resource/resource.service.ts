@@ -35,7 +35,9 @@ export class ResourceService {
       qb.andWhere('resource.name ILIKE :name', { name: `%${filters.name}%` });
     }
 
-    if (filters?.code) {
+    if (filters?.codes?.length) {
+      qb.andWhere('resource.code IN (:...codes)', { codes: filters.codes });
+    } else if (filters?.code) {
       qb.andWhere('resource.code = :code', { code: filters.code });
     }
 

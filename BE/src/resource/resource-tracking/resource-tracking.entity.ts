@@ -8,7 +8,7 @@ import {
   ManyToOne,
 } from "typeorm";
 import { 
-  ResourceTracking as ResourceTrackingEnum,
+  ResourceTrackingStatus,
 } from "@app/common/enums/resource.enum";
 import { User } from "@app/users/user.entity";
 import { Resource } from "@app/resource/resource.entity";
@@ -19,7 +19,7 @@ export class ResourceTracking {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'enum', enum: ResourceTrackingEnum, nullable: true })
+  @Column({ type: 'enum', enum: ResourceTrackingStatus, nullable: true })
   status: string;
 
   @ManyToOne(() => User, (user) => user.resourceTrackings)
