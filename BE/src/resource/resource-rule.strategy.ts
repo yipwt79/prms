@@ -51,7 +51,7 @@ class ConsumptionResourceRule implements ResourceRuleStrategy {
     }
     this.resourceTrackingService.createResourceTracking(createResourceTrackingDto);
 
-    return { "message": "Resource access initiated" };
+    return { "message": "Resource consumed" };
   }
 
   updateAccess(user: User): Promise<any> {

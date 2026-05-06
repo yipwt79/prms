@@ -39,7 +39,7 @@ function RouteComponent() {
 
   if (isSuccessResourceTrackings) {
     // console.log('resources:', resources);
-    console.log('dataResourceTrackings:', dataResourceTrackings);
+    // console.log('dataResourceTrackings:', dataResourceTrackings);
   }
 
   return (
@@ -58,7 +58,7 @@ function RouteComponent() {
             const result = dataResourceTrackings.resourceTrackings.find((elem: any) => {
               return resource.id === elem.resourceId
             });
-            console.log('result:',result);
+            // console.log('result:',result);
 
             return (
               <PassengerResourceCard 
