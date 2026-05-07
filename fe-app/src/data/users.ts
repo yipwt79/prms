@@ -24,6 +24,7 @@ type UserQueryParams = {
   filters?: {
       fullName?: string;
       passengerLevel?: string;
+      role?: string;
   };
 };
 

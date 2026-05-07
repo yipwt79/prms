@@ -4,6 +4,8 @@ import { UsersService } from './users.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { User } from './user.entity';
+import { AdminsController } from './admins/admins.controller';
+import { AdminsService } from './admins/admins.service';
 
 @Module({
   imports: [
@@ -17,8 +19,8 @@ import { User } from './user.entity';
       // RolePermission
     ]),
   ],
-  controllers: [UsersController],
-  providers: [UsersService],
+  controllers: [AdminsController, UsersController],
+  providers: [UsersService, AdminsService],
   exports: [UsersService],
 })
 export class UsersModule {}

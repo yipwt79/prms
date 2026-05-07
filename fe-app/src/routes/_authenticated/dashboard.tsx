@@ -83,14 +83,14 @@ function DashboardLayout() {
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
-                                    <SidebarMenuItem>
+                                    {/* <SidebarMenuItem>
                                         <SidebarMenuButton asChild>
                                             <Link to='/dashboard/products'>
                                                 <Package />
                                                 <span>Products</span>
                                             </Link>
                                         </SidebarMenuButton>
-                                    </SidebarMenuItem>
+                                    </SidebarMenuItem> */}
                                     <SidebarMenuItem>
                                         <SidebarMenuButton asChild>
                                             <Link to='/dashboard/resources'>
@@ -101,9 +101,9 @@ function DashboardLayout() {
                                     </SidebarMenuItem>
                                     <SidebarMenuItem>
                                         <SidebarMenuButton asChild>
-                                            <Link to='/dashboard/settings'>
+                                            <Link to='/dashboard/resource-trackings'>
                                                 <Settings />
-                                                <span>Settings</span>
+                                                <span>Resource Trackings</span>
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>

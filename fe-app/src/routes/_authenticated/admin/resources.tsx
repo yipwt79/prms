@@ -183,7 +183,7 @@ function RouteComponent() {
   const [rowSelection, setRowSelection] = useState({})
   const [pagination, setPagination] = useState({
       pageIndex: 0,
-      pageSize: 5,
+      pageSize: 10,
   })
 
   const { data, isLoading } = useQuery({

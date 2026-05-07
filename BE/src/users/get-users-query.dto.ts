@@ -1,9 +1,11 @@
 import { Type } from 'class-transformer';
-import { IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import { IsNumber, IsOptional, IsString, Min, IsEnum } from 'class-validator';
+import { Role } from '@app/common/enums/role.enum';
 
 export interface GetUsersFilters {
   fullName?: string;
   passengerLevel?: string;
+  role?: Role
 }
 
 export class GetUsersQueryDto {

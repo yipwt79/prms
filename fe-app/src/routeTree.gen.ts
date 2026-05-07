@@ -36,9 +36,12 @@ import { Route as UnauthenticatedAuthLoginRouteImport } from './routes/_unauthen
 import { Route as UnauthenticatedAuthForgotPasswordRouteImport } from './routes/_unauthenticated/auth/forgot-password'
 import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard/settings'
 import { Route as AuthenticatedDashboardResourcesRouteImport } from './routes/_authenticated/dashboard/resources'
+import { Route as AuthenticatedDashboardResourceTrackingsRouteImport } from './routes/_authenticated/dashboard/resource-trackings'
 import { Route as AuthenticatedDashboardProductsRouteImport } from './routes/_authenticated/dashboard/products'
 import { Route as AuthenticatedAdminResourcesRouteImport } from './routes/_authenticated/admin/resources'
+import { Route as AuthenticatedAdminResourceTrackingsRouteImport } from './routes/_authenticated/admin/resource-trackings'
 import { Route as AuthenticatedAdminPassengersRouteImport } from './routes/_authenticated/admin/passengers'
+import { Route as AuthenticatedAdminAdminsRouteImport } from './routes/_authenticated/admin/admins'
 
 const Test1Route = Test1RouteImport.update({
   id: '/test1',
@@ -181,6 +184,12 @@ const AuthenticatedDashboardResourcesRoute =
     path: '/resources',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardResourceTrackingsRoute =
+  AuthenticatedDashboardResourceTrackingsRouteImport.update({
+    id: '/resource-trackings',
+    path: '/resource-trackings',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardProductsRoute =
   AuthenticatedDashboardProductsRouteImport.update({
     id: '/products',
@@ -193,10 +202,22 @@ const AuthenticatedAdminResourcesRoute =
     path: '/resources',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminResourceTrackingsRoute =
+  AuthenticatedAdminResourceTrackingsRouteImport.update({
+    id: '/resource-trackings',
+    path: '/resource-trackings',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminPassengersRoute =
   AuthenticatedAdminPassengersRouteImport.update({
     id: '/passengers',
     path: '/passengers',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminsRoute =
+  AuthenticatedAdminAdminsRouteImport.update({
+    id: '/admins',
+    path: '/admins',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 
@@ -217,9 +238,12 @@ export interface FileRoutesByFullPath {
   '/test/test-table2': typeof TestTestTable2Route
   '/test/test-table3': typeof TestTestTable3Route
   '/test/test-table4': typeof TestTestTable4Route
+  '/admin/admins': typeof AuthenticatedAdminAdminsRoute
   '/admin/passengers': typeof AuthenticatedAdminPassengersRoute
+  '/admin/resource-trackings': typeof AuthenticatedAdminResourceTrackingsRoute
   '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/dashboard/products': typeof AuthenticatedDashboardProductsRoute
+  '/dashboard/resource-trackings': typeof AuthenticatedDashboardResourceTrackingsRoute
   '/dashboard/resources': typeof AuthenticatedDashboardResourcesRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/auth/forgot-password': typeof UnauthenticatedAuthForgotPasswordRoute
@@ -245,9 +269,12 @@ export interface FileRoutesByTo {
   '/test/test-table2': typeof TestTestTable2Route
   '/test/test-table3': typeof TestTestTable3Route
   '/test/test-table4': typeof TestTestTable4Route
+  '/admin/admins': typeof AuthenticatedAdminAdminsRoute
   '/admin/passengers': typeof AuthenticatedAdminPassengersRoute
+  '/admin/resource-trackings': typeof AuthenticatedAdminResourceTrackingsRoute
   '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/dashboard/products': typeof AuthenticatedDashboardProductsRoute
+  '/dashboard/resource-trackings': typeof AuthenticatedDashboardResourceTrackingsRoute
   '/dashboard/resources': typeof AuthenticatedDashboardResourcesRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/auth/forgot-password': typeof UnauthenticatedAuthForgotPasswordRoute
@@ -278,9 +305,12 @@ export interface FileRoutesById {
   '/test/test-table2': typeof TestTestTable2Route
   '/test/test-table3': typeof TestTestTable3Route
   '/test/test-table4': typeof TestTestTable4Route
+  '/_authenticated/admin/admins': typeof AuthenticatedAdminAdminsRoute
   '/_authenticated/admin/passengers': typeof AuthenticatedAdminPassengersRoute
+  '/_authenticated/admin/resource-trackings': typeof AuthenticatedAdminResourceTrackingsRoute
   '/_authenticated/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/_authenticated/dashboard/products': typeof AuthenticatedDashboardProductsRoute
+  '/_authenticated/dashboard/resource-trackings': typeof AuthenticatedDashboardResourceTrackingsRoute
   '/_authenticated/dashboard/resources': typeof AuthenticatedDashboardResourcesRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/_unauthenticated/auth/forgot-password': typeof UnauthenticatedAuthForgotPasswordRoute
@@ -310,9 +340,12 @@ export interface FileRouteTypes {
     | '/test/test-table2'
     | '/test/test-table3'
     | '/test/test-table4'
+    | '/admin/admins'
     | '/admin/passengers'
+    | '/admin/resource-trackings'
     | '/admin/resources'
     | '/dashboard/products'
+    | '/dashboard/resource-trackings'
     | '/dashboard/resources'
     | '/dashboard/settings'
     | '/auth/forgot-password'
@@ -338,9 +371,12 @@ export interface FileRouteTypes {
     | '/test/test-table2'
     | '/test/test-table3'
     | '/test/test-table4'
+    | '/admin/admins'
     | '/admin/passengers'
+    | '/admin/resource-trackings'
     | '/admin/resources'
     | '/dashboard/products'
+    | '/dashboard/resource-trackings'
     | '/dashboard/resources'
     | '/dashboard/settings'
     | '/auth/forgot-password'
@@ -370,9 +406,12 @@ export interface FileRouteTypes {
     | '/test/test-table2'
     | '/test/test-table3'
     | '/test/test-table4'
+    | '/_authenticated/admin/admins'
     | '/_authenticated/admin/passengers'
+    | '/_authenticated/admin/resource-trackings'
     | '/_authenticated/admin/resources'
     | '/_authenticated/dashboard/products'
+    | '/_authenticated/dashboard/resource-trackings'
     | '/_authenticated/dashboard/resources'
     | '/_authenticated/dashboard/settings'
     | '/_unauthenticated/auth/forgot-password'
@@ -595,6 +634,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardResourcesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/resource-trackings': {
+      id: '/_authenticated/dashboard/resource-trackings'
+      path: '/resource-trackings'
+      fullPath: '/dashboard/resource-trackings'
+      preLoaderRoute: typeof AuthenticatedDashboardResourceTrackingsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/products': {
       id: '/_authenticated/dashboard/products'
       path: '/products'
@@ -609,6 +655,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminResourcesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/resource-trackings': {
+      id: '/_authenticated/admin/resource-trackings'
+      path: '/resource-trackings'
+      fullPath: '/admin/resource-trackings'
+      preLoaderRoute: typeof AuthenticatedAdminResourceTrackingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/passengers': {
       id: '/_authenticated/admin/passengers'
       path: '/passengers'
@@ -616,18 +669,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminPassengersRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/admins': {
+      id: '/_authenticated/admin/admins'
+      path: '/admins'
+      fullPath: '/admin/admins'
+      preLoaderRoute: typeof AuthenticatedAdminAdminsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminAdminsRoute: typeof AuthenticatedAdminAdminsRoute
   AuthenticatedAdminPassengersRoute: typeof AuthenticatedAdminPassengersRoute
+  AuthenticatedAdminResourceTrackingsRoute: typeof AuthenticatedAdminResourceTrackingsRoute
   AuthenticatedAdminResourcesRoute: typeof AuthenticatedAdminResourcesRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminAdminsRoute: AuthenticatedAdminAdminsRoute,
     AuthenticatedAdminPassengersRoute: AuthenticatedAdminPassengersRoute,
+    AuthenticatedAdminResourceTrackingsRoute:
+      AuthenticatedAdminResourceTrackingsRoute,
     AuthenticatedAdminResourcesRoute: AuthenticatedAdminResourcesRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   }
@@ -639,6 +704,7 @@ const AuthenticatedAdminRouteRouteWithChildren =
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardProductsRoute: typeof AuthenticatedDashboardProductsRoute
+  AuthenticatedDashboardResourceTrackingsRoute: typeof AuthenticatedDashboardResourceTrackingsRoute
   AuthenticatedDashboardResourcesRoute: typeof AuthenticatedDashboardResourcesRoute
   AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
@@ -647,6 +713,8 @@ interface AuthenticatedDashboardRouteChildren {
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardProductsRoute: AuthenticatedDashboardProductsRoute,
+    AuthenticatedDashboardResourceTrackingsRoute:
+      AuthenticatedDashboardResourceTrackingsRoute,
     AuthenticatedDashboardResourcesRoute: AuthenticatedDashboardResourcesRoute,
     AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,

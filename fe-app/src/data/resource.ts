@@ -16,11 +16,12 @@ export type Resource = {
 }
 
 export type ResourceTracking = {
-  id: number
-  status: ResourceTrackingStatus
-  user: User
-  resource: Resource
-
+  id: number;
+  status: ResourceTrackingStatus;
+  user: User;
+  resource: Resource;
+  userId: number;
+  resourceId: number;
 }
 
 // Define the type for the data parameter
@@ -45,6 +46,18 @@ type PassengerResourceTrackingQueryParams = {
   resourceId?: number;
 }
 
+type ResourceTrackingQueryParams = {
+  page: number;
+  pageSize: number;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+  filters?: {
+    status?: ResourceTrackingStatus;
+    userId?: number;
+    resourceId?: number;
+  }
+}
+
 export const getResources = async ({ data }: { data: ResourceQueryParams }) => {
   const response = await apiClient.get("/resource/list", {
     params: data
@@ -61,6 +74,13 @@ export const getPassengerResources = async ({ data }: { data: PassengerResourceQ
 
 export const getPassengerResourceTrackings = async ({ data }: { data: PassengerResourceTrackingQueryParams }) => {
   const response = await apiClient.get("/passengers/resource-trackings", {
+    params: data
+  });
+  return response.data;
+}
+
+export const getResourceTrackings = async ({ data }: { data: ResourceTrackingQueryParams }) => {
+  const response = await apiClient.get("/resource-tracking/list", {
     params: data
   });
   return response.data;

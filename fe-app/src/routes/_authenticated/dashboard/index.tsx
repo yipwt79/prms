@@ -315,7 +315,7 @@ export const Route = createFileRoute('/_authenticated/dashboard/')({
 
 function RouteComponent() {
     return (
-        <div className='grid grid-cols-2 gap-6 lg:grid-cols-3'>
+        <div className='grid grid-cols-2 gap-6 lg:grid-cols-3 bg-amber-400'>
             {/* Statistics Cards */}
             <div className='col-span-full grid gap-6 sm:grid-cols-3 md:max-lg:grid-cols-1'>
                 {StatisticsCardData.map((card, index) => (
@@ -329,7 +329,7 @@ function RouteComponent() {
                 ))}
             </div>
 
-            <div className='grid gap-6 max-xl:col-span-full lg:max-xl:grid-cols-2'>
+            <div className='grid gap-6 max-xl:col-span-full lg:max-xl:grid-cols-2 bg-blue-400'>
                 {/* Product Insights Card */}
                 <ProductInsightsCard className='justify-between gap-3 *:data-[slot=card-content]:space-y-5' />
 

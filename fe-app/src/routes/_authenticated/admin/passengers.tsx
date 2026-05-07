@@ -34,17 +34,9 @@ import {
     // DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-// import {
-//   Select,
-//   SelectContent,
-//   SelectGroup,
-//   SelectItem,
-//   SelectTrigger,
-//   SelectValue,
-// } from "@/components/ui/select"
-// import { Field, FieldGroup } from "@/components/ui/field"
+
 import { Input } from '@/components/ui/input'
-// import { Label } from "@/components/ui/label"
+
 import {
     Table,
     TableBody,
@@ -53,28 +45,10 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table'
-// import {
-//   Dialog,
-//   DialogClose,
-//   DialogContent,
-//   DialogDescription,
-//   DialogFooter,
-//   DialogHeader,
-//   DialogTitle,
-//   DialogTrigger,
-// } from "@/components/ui/dialog"
 import { getUsers, type User } from '#/data/users'
-
-// import { useForm, Controller } from "react-hook-form";
-// import { zodResolver } from "@hookform/resolvers/zod";
-// import type { SubmitHandler } from "react-hook-form";
-// import { type inferredCreateUserSchema, createUserSchema } from "@/types/create-user";
-// import { useCreateUser } from "@/hooks/react-query/create-user";
-// import { PassengerLevel } from '#/common/enums/passengerLevel.enum'
-
 import { DialogAddPassenger } from '#/components/DialogAddPassenger';
 import { DialogUpdatePassenger } from '#/components/DialogUpdatePassenger';
-import { DialogDemo } from '#/components/DialogDemo'
+// import { DialogDemo } from '#/components/DialogDemo'
 
 export const Route = createFileRoute('/_authenticated/admin/passengers')({
   component: RouteComponent,
@@ -190,7 +164,7 @@ function RouteComponent() {
   const [rowSelection, setRowSelection] = useState({})
   const [pagination, setPagination] = useState({
       pageIndex: 0,
-      pageSize: 5,
+      pageSize: 10,
   })
 
   const { data, isLoading } = useQuery({

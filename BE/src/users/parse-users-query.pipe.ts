@@ -9,9 +9,10 @@ export class ParseUsersQueryPipe implements PipeTransform<GetUsersQueryDto, GetU
     if (!query.filters) {
       const fullName = raw['filters[fullName]'];
       const passengerLevel = raw['filters[passengerLevel]'];
+      const role = raw['filters[role]'];
 
-      if (fullName || passengerLevel) {
-        query.filters = { fullName, passengerLevel };
+      if (fullName || passengerLevel || role) {
+        query.filters = { fullName, passengerLevel, role };
       }
     }
 

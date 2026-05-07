@@ -60,8 +60,17 @@ export class ResourceTrackingService {
     const qb = this.resourceTrackingRepository
       .createQueryBuilder('resourceTracking')
       .leftJoin('resourceTracking.user', 'user')
-      .leftJoin('resourceTracking.resource', 'resource')
-      .addSelect(['user.id', 'resource.id']);
+      .leftJoinAndSelect('resourceTracking.resource', 'resource')
+      .addSelect([
+        'user.id',
+        'user.accountUuid',
+        'user.fullName',
+        'user.username',
+        'user.email',
+        'user.isActive',
+        'user.roles',
+        'user.passengerLevel',
+      ]);
 
     if (filters?.userId) {
       qb.andWhere('user.id = :userId', { userId: filters.userId });
@@ -75,7 +84,7 @@ export class ResourceTrackingService {
       qb.andWhere('resourceTracking.status = :status', { status: filters.status });
     }
 
-    const allowedSortFields = ['id', 'status'];
+    const allowedSortFields = ['id', 'status', 'createdAt', 'updatedAt'];
     const safeSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'id';
     const safeSortOrder = sortOrder?.toUpperCase() === 'DESC' ? 'DESC' : 'ASC';
 

@@ -68,6 +68,10 @@ export class UsersService {
       qb.andWhere('user.passengerLevel = :passengerLevel', { passengerLevel: filters.passengerLevel });
     }
 
+    if (filters?.role) {
+      qb.andWhere(':role = ANY(user.roles)', { role: filters.role });
+    }
+
     const allowedSortFields = ['id', 'fullName', 'username', 'email', 'passengerLevel'];
     const safeSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'id';
     const safeSortOrder = sortOrder?.toUpperCase() === 'DESC' ? 'DESC' : 'ASC';
