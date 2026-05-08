@@ -35,7 +35,9 @@ import {
     Package,
     Settings,
     TwitterIcon,
-    User2
+    User2, 
+    Users,
+    Blocks
 } from 'lucide-react'
 import React from 'react'
 
@@ -62,7 +64,7 @@ function DashboardLayout() {
                                                 <User2 className="size-4" />
                                             </div>
                                             <div className="grid flex-1 text-left text-sm leading-tight">
-                                                <span className="truncate font-semibold">Your App</span>
+                                                <span className="truncate font-semibold">Passenger</span>
                                                 <span className="truncate text-xs">Dashboard</span>
                                             </div>
                                         </Link>
@@ -83,18 +85,10 @@ function DashboardLayout() {
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
-                                    {/* <SidebarMenuItem>
-                                        <SidebarMenuButton asChild>
-                                            <Link to='/dashboard/products'>
-                                                <Package />
-                                                <span>Products</span>
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem> */}
                                     <SidebarMenuItem>
                                         <SidebarMenuButton asChild>
                                             <Link to='/dashboard/resources'>
-                                                <Package />
+                                                <Blocks />
                                                 <span>Resources</span>
                                             </Link>
                                         </SidebarMenuButton>
@@ -102,7 +96,7 @@ function DashboardLayout() {
                                     <SidebarMenuItem>
                                         <SidebarMenuButton asChild>
                                             <Link to='/dashboard/resource-trackings'>
-                                                <Settings />
+                                                <Blocks />
                                                 <span>Resource Trackings</span>
                                             </Link>
                                         </SidebarMenuButton>
@@ -150,13 +144,13 @@ function DashboardLayout() {
                                 </Breadcrumb>
                             </div>
                             <div className='flex items-center gap-1.5'>
-                                <LanguageDropdown
+                                {/* <LanguageDropdown
                                     trigger={
                                         <Button variant='ghost' size='icon'>
                                             <LanguagesIcon />
                                         </Button>
                                     }
-                                />
+                                /> */}
                                 <ProfileDropdown
                                     trigger={
                                         <Button variant='ghost' size='icon' className='h-10 w-10'>

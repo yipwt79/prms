@@ -1,0 +1,11 @@
+id,name,description,code,type,initialQty,currentQty,createdAt,updatedAt,deletedAt
+17,Medical Bay,Basic space healthcare,medical_bay,pax,200,200,2026-05-03 08:01:51.131,2026-05-07 14:27:18.981,
+14,Advanced Medical Bay,Get the best healthcare,adv_medical_bay,pax,100,100,2026-05-03 05:59:58.578,2026-05-06 07:23:57.812,
+13,Private Cabins,Get a private room,private_cabins,pax,200,200,2026-05-03 05:59:17.000,2026-05-06 01:04:20.089,
+10,O2 Refill Units,Oxygen refill units,o2_refill_units,consumption,5000,5000,2026-05-03 05:55:15.260,2026-05-08 02:01:25.267,
+16,VIP Recreational Deck,Enjoy wide open space view,vip_rec_deck,pax,50,50,2026-05-03 06:01:36.403,2026-05-06 01:01:09.488,
+8,Food Stations, Enjoy your space food supplies,food_stations,consumption,10000,10000,2026-05-03 05:53:51.808,2026-05-08 10:05:13.028,
+11,Basic Hygiene Pods,Simple personal cleaning,basic_hygiene_pods,pax,1000,1000,2026-05-03 05:57:49.654,2026-05-08 10:05:27.762,
+12,Fitness Center,Do your workouts to get fit,fitness_center,pax,500,500,2026-05-03 05:58:31.991,2026-05-08 10:05:31.543,
+9,Sleeping Pods,Comfortable sleeping pods,sleeping_pods,pax,1000,1000,2026-05-03 05:54:34.968,2026-05-06 11:42:14.451,
+15,Luxury O2 Pods,High quality oxygen relaxation,luxury_o2_pods,pax,50,50,2026-05-03 06:00:57.426,2026-05-06 01:19:40.522,

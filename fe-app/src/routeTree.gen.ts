@@ -23,6 +23,7 @@ import { Route as TestTestTableQueryRouterSearchParamsRouteImport } from './rout
 import { Route as TestTestTablePaginationControlledRouteImport } from './routes/test/test-table-pagination-controlled'
 import { Route as TestTestTablePaginationRouteImport } from './routes/test/test-table-pagination'
 import { Route as TestTestSsWidget1RouteImport } from './routes/test/test-ss-widget1'
+import { Route as TestTestChartsRouteImport } from './routes/test/test-charts'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as AuthenticatedNoAccessRouteImport } from './routes/_authenticated/no-access'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -111,6 +112,11 @@ const TestTestTablePaginationRoute = TestTestTablePaginationRouteImport.update({
 const TestTestSsWidget1Route = TestTestSsWidget1RouteImport.update({
   id: '/test/test-ss-widget1',
   path: '/test/test-ss-widget1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestTestChartsRoute = TestTestChartsRouteImport.update({
+  id: '/test/test-charts',
+  path: '/test/test-charts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/test/test-charts': typeof TestTestChartsRoute
   '/test/test-ss-widget1': typeof TestTestSsWidget1Route
   '/test/test-table-pagination': typeof TestTestTablePaginationRoute
   '/test/test-table-pagination-controlled': typeof TestTestTablePaginationControlledRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/test1': typeof Test1Route
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/test/test-charts': typeof TestTestChartsRoute
   '/test/test-ss-widget1': typeof TestTestSsWidget1Route
   '/test/test-table-pagination': typeof TestTestTablePaginationRoute
   '/test/test-table-pagination-controlled': typeof TestTestTablePaginationControlledRoute
@@ -297,6 +305,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_authenticated/no-access': typeof AuthenticatedNoAccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/test/test-charts': typeof TestTestChartsRoute
   '/test/test-ss-widget1': typeof TestTestSsWidget1Route
   '/test/test-table-pagination': typeof TestTestTablePaginationRoute
   '/test/test-table-pagination-controlled': typeof TestTestTablePaginationControlledRoute
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/no-access'
     | '/demo/tanstack-query'
+    | '/test/test-charts'
     | '/test/test-ss-widget1'
     | '/test/test-table-pagination'
     | '/test/test-table-pagination-controlled'
@@ -363,6 +373,7 @@ export interface FileRouteTypes {
     | '/test1'
     | '/no-access'
     | '/demo/tanstack-query'
+    | '/test/test-charts'
     | '/test/test-ss-widget1'
     | '/test/test-table-pagination'
     | '/test/test-table-pagination-controlled'
@@ -398,6 +409,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/no-access'
     | '/demo/tanstack-query'
+    | '/test/test-charts'
     | '/test/test-ss-widget1'
     | '/test/test-table-pagination'
     | '/test/test-table-pagination-controlled'
@@ -431,6 +443,7 @@ export interface RootRouteChildren {
   TestTable1Route: typeof TestTable1Route
   Test1Route: typeof Test1Route
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  TestTestChartsRoute: typeof TestTestChartsRoute
   TestTestSsWidget1Route: typeof TestTestSsWidget1Route
   TestTestTablePaginationRoute: typeof TestTestTablePaginationRoute
   TestTestTablePaginationControlledRoute: typeof TestTestTablePaginationControlledRoute
@@ -541,6 +554,13 @@ declare module '@tanstack/react-router' {
       path: '/test/test-ss-widget1'
       fullPath: '/test/test-ss-widget1'
       preLoaderRoute: typeof TestTestSsWidget1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test/test-charts': {
+      id: '/test/test-charts'
+      path: '/test/test-charts'
+      fullPath: '/test/test-charts'
+      preLoaderRoute: typeof TestTestChartsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/tanstack-query': {
@@ -764,6 +784,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestTable1Route: TestTable1Route,
   Test1Route: Test1Route,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  TestTestChartsRoute: TestTestChartsRoute,
   TestTestSsWidget1Route: TestTestSsWidget1Route,
   TestTestTablePaginationRoute: TestTestTablePaginationRoute,
   TestTestTablePaginationControlledRoute:

@@ -31,11 +31,14 @@ import {
     LanguagesIcon,
     LayoutDashboard,
     LinkedinIcon,
-    LogIn,
+    // LogIn,
     Package,
     Settings,
     TwitterIcon,
-    User2
+    User2,
+    Users,
+    ShieldUser,
+    Blocks,
 } from 'lucide-react'
 import React from 'react'
 import {
@@ -102,7 +105,7 @@ function RouteComponent() {
                                 <SidebarMenuItem>
                                     <SidebarMenuButton asChild>
                                         <Link to='/admin/passengers'>
-                                            <Package />
+                                            <Users />
                                             <span>Passengers</span>
                                         </Link>
                                     </SidebarMenuButton>
@@ -110,7 +113,7 @@ function RouteComponent() {
                                 <SidebarMenuItem>
                                     <SidebarMenuButton asChild>
                                         <Link to='/admin/resources'>
-                                            <Settings />
+                                            <Blocks />
                                             <span>Resources</span>
                                         </Link>
                                     </SidebarMenuButton>
@@ -118,7 +121,7 @@ function RouteComponent() {
                                 <SidebarMenuItem>
                                     <SidebarMenuButton asChild>
                                         <Link to='/admin/resource-trackings'>
-                                            <Settings />
+                                            <Blocks />
                                             <span>Resource Trackings</span>
                                         </Link>
                                     </SidebarMenuButton>
@@ -126,7 +129,7 @@ function RouteComponent() {
                                 <SidebarMenuItem>
                                     <SidebarMenuButton asChild>
                                         <Link to='/admin/admins'>
-                                            <Settings />
+                                            <ShieldUser />
                                             <span>Admins</span>
                                         </Link>
                                     </SidebarMenuButton>
@@ -174,13 +177,13 @@ function RouteComponent() {
                             </Breadcrumb>
                         </div>
                         <div className='flex items-center gap-1.5'>
-                            <LanguageDropdown
+                            {/* <LanguageDropdown
                                 trigger={
                                     <Button variant='ghost' size='icon'>
                                         <LanguagesIcon />
                                     </Button>
                                 }
-                            />
+                            /> */}
                             <ProfileDropdown
                                 trigger={
                                     <Button variant='ghost' size='icon' className='h-10 w-10'>

@@ -1,24 +1,5 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Patch,
-  Logger,
-  Request,
-  Body,
-  Query,
-  UseGuards,
-  Param,
-  ParseIntPipe,
-} from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiBody,
-  ApiQuery,
-  ApiResponse,
-  ApiBearerAuth,
-} from '@nestjs/swagger';
+import { Controller, Get, Post, Patch, Logger, Request, Body, Query, UseGuards, Param, ParseIntPipe } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBody, ApiQuery, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './create-user.dto';
 import { UpdateUserDto } from './update-user.dto';

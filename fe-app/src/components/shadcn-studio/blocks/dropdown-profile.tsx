@@ -7,6 +7,8 @@ import {
   UsersIcon,
   SquarePenIcon,
   CirclePlusIcon,
+  ShieldUser,
+  User,
   LogOutIcon
 } from 'lucide-react'
 
@@ -22,10 +24,11 @@ import {
 } from '#/components/ui/dropdown-menu'
 
 import {
-  useNavigate,
+  useNavigate, Link
 } from "@tanstack/react-router";
 import { useLogoutUser } from "#/hooks/react-query/logout-user";
 import {
+  useAuthStore,
   useSetCurrentUser,
   useSetIsAuthenticated,
 } from "#/zustand-stores/auth";
@@ -37,6 +40,9 @@ type Props = {
 }
 
 const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
+  const state = useAuthStore.getState();
+  const isAdmin = state.currentUser?.roles.includes('admin') ?? false;
+
   const { mutate: logout } = useLogoutUser();
   const navigate = useNavigate();
   const setIsAuthenticated = useSetIsAuthenticated();
@@ -67,8 +73,8 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
             <span className='ring-card absolute right-0 bottom-0 block size-2 rounded-full bg-green-600 ring-2' />
           </div>
           <div className='flex flex-1 flex-col items-start'>
-            <span className='text-foreground text-lg font-semibold'>John Doe</span>
-            <span className='text-muted-foreground text-base'>john.doe@example.com</span>
+            <span className='text-foreground text-lg font-semibold'>{state.currentUser?.fullName}</span>
+            <span className='text-muted-foreground text-base'>{state.currentUser?.email}</span>
           </div>
         </DropdownMenuLabel>
 
@@ -76,34 +82,13 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
 
         <DropdownMenuGroup>
           <DropdownMenuItem className='px-4 py-2.5 text-base'>
-            <UserIcon className='text-foreground size-5' />
-            <span>My account</span>
+            <User className='text-foreground size-5' />
+            <Link to='/dashboard'><span>Passenger dashboard</span></Link>            
           </DropdownMenuItem>
-          <DropdownMenuItem className='px-4 py-2.5 text-base'>
-            <SettingsIcon className='text-foreground size-5' />
-            <span>Settings</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem className='px-4 py-2.5 text-base'>
-            <CreditCardIcon className='text-foreground size-5' />
-            <span>Billing</span>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-
-        <DropdownMenuSeparator />
-
-        <DropdownMenuGroup>
-          <DropdownMenuItem className='px-4 py-2.5 text-base'>
-            <UsersIcon className='text-foreground size-5' />
-            <span>Manage team</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem className='px-4 py-2.5 text-base'>
-            <SquarePenIcon className='text-foreground size-5' />
-            <span>Customization</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem className='px-4 py-2.5 text-base'>
-            <CirclePlusIcon className='text-foreground size-5' />
-            <span>Add team account</span>
-          </DropdownMenuItem>
+          {isAdmin && <DropdownMenuItem className='px-4 py-2.5 text-base'>
+            <ShieldUser className='text-foreground size-5' />
+            <Link to='/admin'><span>Admin dashboard</span></Link>
+          </DropdownMenuItem>}
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
