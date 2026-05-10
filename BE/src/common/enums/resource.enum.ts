@@ -22,8 +22,8 @@ export enum ResourceTrackingStatus {
   // For ResourceType.Consumption
   Consumed = 'consumed',
   // For ResourceType.Pax
-  Booked = 'booked',
-  BookingCanceled = 'booking_canceled',
+  // Booked = 'booked',
+  // BookingCanceled = 'booking_canceled',
   InUse = 'in_use',
   UsageCompleted = 'usage_completed',
 }

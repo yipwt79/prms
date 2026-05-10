@@ -93,12 +93,21 @@ export class AnalyticsService {
   }
 
   async userWellBeingSummary(user: User) {
+    const addedResourceCodes = [];
+    if (user.passengerLevel === PassengerLevel.Gold) {
+      addedResourceCodes.push(...['private_cabins', 'adv_medical_bay'])
+    } else if (user.passengerLevel === PassengerLevel.Platinum) {
+      addedResourceCodes.push(...['private_cabins', 'adv_medical_bay','luxury_o2_pods', 'vip_rec_deck', ])
+    }
+
     const resourceCodes = [
       'sleeping_pods',
       'medical_bay',
       'basic_hygiene_pods',
       'fitness_center',
+      ...addedResourceCodes,
     ];
+    console.log('resourceCodes:', resourceCodes);
 
     const [trackings, resources] = await Promise.all([
       Promise.all(

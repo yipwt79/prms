@@ -9,6 +9,7 @@ import type { SubmitHandler } from "react-hook-form";
 import { type inferredCreateUserSchema, createUserSchema } from "@/types/create-user";
 import { useCreateUser } from "@/hooks/react-query/create-user";
 import { PassengerLevel } from '#/common/enums/passengerLevel.enum'
+import { isAxiosError } from 'axios';
 
 import {
   Dialog,
@@ -37,6 +38,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from "@/components/ui/label"
 
 export function DialogAddPassenger() {
+  const [serverError, setServerError] = useState<string | null>(null);
   const [open, setOpen] = useState(false)
   const queryClient = useQueryClient()
   const { mutate: createUser } = useCreateUser();
@@ -66,6 +68,12 @@ export function DialogAddPassenger() {
         reset()
         setOpen(false)
       },
+      onError: (error) => {
+        const backendMessage = isAxiosError(error) ? error.response?.data?.message : undefined;
+        const message = (Array.isArray(backendMessage) ? backendMessage.join(', ') : backendMessage)
+          ?? (error instanceof Error ? error.message : 'Unknown error');
+        setServerError(message);
+      }
     });
   };
 
@@ -138,6 +146,9 @@ export function DialogAddPassenger() {
               )}
             </Field>
           </FieldGroup>
+          {serverError && (
+            <p className="text-red-500 text-sm pb-4">{serverError}</p>
+          )}
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
