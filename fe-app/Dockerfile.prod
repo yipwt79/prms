@@ -5,7 +5,9 @@ RUN npm ci
 COPY . .
 ARG VITE_SERVER_URL=http://localhost:3000
 ENV VITE_SERVER_URL=$VITE_SERVER_URL
-RUN npm run build
+RUN npm run build && \
+    mv dist/server/server.js dist/server/handler.js && \
+    cp docker-server.mjs dist/server/server.js
 
 FROM node:22.22.2-alpine
 WORKDIR /app
